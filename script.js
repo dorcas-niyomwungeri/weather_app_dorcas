@@ -20,9 +20,24 @@ function getWeather() {
       return;
     }
 
+    let desc = data.weather[0].description;
+    let icon = "";
+
+    if (desc.includes("overcast") || desc.includes("cloud")) {
+      icon = "🌥️";
+    } else if (desc.includes("rain")) {
+      icon = "🌧️";
+    } else if (desc.includes("clear")) {
+      icon = "☀️";
+    } else if (desc.includes("storm")) {
+      icon = "⛈️";
+    } else {
+      icon = "☁️";
+    }
+
     document.getElementById("name").innerText = data.name;
     document.getElementById("temp").innerText = data.main.temp + "°C";
-    document.getElementById("desc").innerText = data.weather[0].description;
+    document.getElementById("desc").innerText = icon + " " + desc;
     document.getElementById("humidity").innerText = "Humidity: " + data.main.humidity + "%";
     document.getElementById("wind").innerText = "Wind: " + data.wind.speed;
     document.getElementById("feels").innerText = "Feels like: " + data.main.feels_like;

@@ -14,7 +14,7 @@ body {
 }
 
 input {
-  width: 90%;
+  width: 300px;
   padding: 10px;
   margin: 10px;
   outline: none;
@@ -23,21 +23,28 @@ input {
 button {
   padding: 10px;
   margin: 5px;
-  width: 45%;
+  width: 190px;
   background-color: rgb(230, 21, 21);
   border: none;
+  margin-left: 40px;
 }
 
 #weather {
   margin-top: 20px;
 }
-
+h2{
+  margin-left: 40px;
+  padding-top: 10px;
+}
 @media (max-width: 600px) {
   .app {
     width: 90%;
   }
 
-  input, button {
-    width: 100%;
+  input{
+    width: 390px;
+  }
+  button{
+    width: 340px;
   }
 }
